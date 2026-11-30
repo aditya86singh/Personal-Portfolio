@@ -1,0 +1,378 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Survival Hub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #facc15;
+        }
+
+        .hero {
+            min-height: 330px;
+            padding: 65px 7%;
+            background: linear-gradient(120deg, #1e3a8a, #2563eb);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .hero h2 {
+            font-size: clamp(28px, 5vw, 43px);
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 600px;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .main-btn {
+            background: #facc15;
+            color: #172554;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        section {
+            padding: 45px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 28px;
+            color: #172554;
+            font-size: 28px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px 18px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .feature-card .emoji {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h3 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #555;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .login-area {
+            background: #e8eefc;
+        }
+
+        .login-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .login-buttons button {
+            background: #1e40af;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .login-buttons button:hover {
+            background: #172554;
+        }
+
+        .login-box {
+            display: none;
+            background: white;
+            max-width: 420px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .login-box h3 {
+            text-align: center;
+            margin-bottom: 18px;
+            color: #172554;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: #1e40af;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 14px;
+            font-weight: bold;
+            color: #166534;
+        }
+
+        .about {
+            text-align: center;
+            line-height: 1.7;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 18px;
+        }
+
+        @media (max-width: 900px) {
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero {
+                padding: 50px 6%;
+                align-items: center;
+                text-align: center;
+            }
+
+            section {
+                padding: 35px 6%;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Hostel Survival Hub</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#login">Login</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <div class="hero" id="home">
+        <h2>Your Hostel, Made Easier!</h2>
+        <p>
+            A simple platform to manage hostel rooms, students, fees and complaints
+            in one place. Save time and make hostel life more organised.
+        </p>
+        <button class="main-btn" onclick="goToFeatures()">Explore Features</button>
+    </div>
+
+    <section id="features">
+        <h2 class="section-title">Our Features</h2>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="emoji">🏠</div>
+                <h3>Room Management</h3>
+                <p>View room details and keep hostel room information organised.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="emoji">🎓</div>
+                <h3>Student Management</h3>
+                <p>Keep basic student details together in one place.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="emoji">💳</div>
+                <h3>Fee Management</h3>
+                <p>Check fee information and keep payment records organised.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="emoji">📝</div>
+                <h3>Complaints</h3>
+                <p>Share hostel-related problems with the hostel administration.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="login-area" id="login">
+        <h2 class="section-title">Login Portal</h2>
+
+        <div class="login-buttons">
+            <button onclick="showLogin('student')">Student Login</button>
+            <button onclick="showLogin('admin')">Admin Login</button>
+        </div>
+
+        <div class="login-box" id="studentBox">
+            <h3>Student Login</h3>
+            <input type="text" id="studentId" placeholder="Enter Student ID">
+            <input type="password" id="studentPassword" placeholder="Enter Password">
+            <button onclick="studentLogin()">Login</button>
+        </div>
+
+        <div class="login-box" id="adminBox">
+            <h3>Admin Login</h3>
+            <input type="text" id="adminId" placeholder="Enter Admin ID">
+            <input type="password" id="adminPassword" placeholder="Enter Password">
+            <button onclick="adminLogin()">Login</button>
+        </div>
+
+        <p id="message"></p>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Us</h2>
+        <p class="about">
+            Hostel Survival Hub is a student project designed to make common
+            hostel activities easier to understand and manage. This website is
+            created using HTML, CSS and JavaScript.
+        </p>
+    </section>
+
+    <footer>
+        <p>© 2026 Hostel Survival Hub | Student Project</p>
+    </footer>
+
+    <script>
+        function goToFeatures() {
+            document.getElementById("features").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        function showLogin(type) {
+            document.getElementById("studentBox").style.display = "none";
+            document.getElementById("adminBox").style.display = "none";
+            document.getElementById("message").innerHTML = "";
+
+            if (type == "student") {
+                document.getElementById("studentBox").style.display = "block";
+            } else {
+                document.getElementById("adminBox").style.display = "block";
+            }
+        }
+
+        function studentLogin() {
+            var id = document.getElementById("studentId").value;
+            var password = document.getElementById("studentPassword").value;
+
+            if (id == "" || password == "") {
+                document.getElementById("message").innerHTML = "Please fill all details.";
+            } else {
+                document.getElementById("message").innerHTML =
+                    "Student form submitted successfully (demo only).";
+            }
+        }
+
+        function adminLogin() {
+            var id = document.getElementById("adminId").value;
+            var password = document.getElementById("adminPassword").value;
+
+            if (id == "" || password == "") {
+                document.getElementById("message").innerHTML = "Please fill all details.";
+            } else {
+                document.getElementById("message").innerHTML =
+                    "Admin form submitted successfully (demo only).";
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student ID Card Generator</title>
+
+<style>
+
+/* Basic CSS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    padding: 25px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #1e3a8a;
+}
+
+header p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-box, .preview-box {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #0001;
+    min-width: 0;
+}
+
+h2 {
+    color: #1e40af;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 5px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+/* ID Card Design */
+
+#message {
+    text-align: center;
+    color: #64748b;
+    padding: 40px 5px;
+}
+
+.id-card {
+    display: none;
+    width: 100%;
+    max-width: 310px;
+    margin: auto;
+    border: 2px solid #1e3a8a;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    background: white;
+}
+
+.card-header, .card-footer {
+    background: #18366c;
+    color: white;
+    padding: 15px 10px;
+}
+
+.card-header h3 {
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.card-header p {
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.card-body {
+    padding: 18px;
+}
+
+#outPhoto {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    border: 3px solid #2563eb;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.card-body h3 {
+    color: #1e3a8a;
+    margin-bottom: 10px;
+}
+
+.card-body p {
+    font-size: 13px;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.card-footer {
+    font-size: 11px;
+}
+
+#printBtn {
+    display: none;
+    max-width: 310px;
+    margin: 15px auto 0;
+}
+
+/* Mobile Responsive */
+
+@media(max-width: 650px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .main {
+        grid-template-columns: 1fr;
+    }
+
+    .form-box, .preview-box {
+        padding: 16px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+}
+
+/* Print CSS */
+
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    #idCard, #idCard * {
+        visibility: visible;
+    }
+
+    #idCard {
+        display: block !important;
+        position: absolute;
+        left: 10px;
+        top: 10px;
+        width: 310px;
+        max-width: none;
+        margin: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>Student ID Card Generator</h1>
+    <p>Enter your details and generate your ID card</p>
+</header>
+
+<div class="main">
+
+<!-- Student Form -->
+
+<section class="form-box">
+
+<h2>Student Details</h2>
+
+<form id="studentForm">
+
+    <label>Student Name</label>
+    <input type="text" id="name"
+    placeholder="Enter full name" required>
+
+    <label>Roll Number</label>
+    <input type="text" id="roll"
+    placeholder="Enter roll number"
+    inputmode="numeric" required>
+
+    <label>Branch</label>
+    <select id="branch" required>
+        <option value="">Select Branch</option>
+        <option>CSE</option>
+        <option>IT</option>
+        <option>ECE</option>
+        <option>ME</option>
+        <option>CE</option>
+    </select>
+
+    <label>Academic Year</label>
+    <select id="year" required>
+        <option value="">Select Year</option>
+        <option>1st Year</option>
+        <option>2nd Year</option>
+        <option>3rd Year</option>
+        <option>4th Year</option>
+    </select>
+
+    <label>College Name</label>
+    <input type="text" id="college"
+    placeholder="Enter college name" required>
+
+    <label>Upload Photo</label>
+    <input type="file" id="photo" accept="image/*">
+
+    <button type="submit">
+        Generate ID Card
+    </button>
+
+</form>
+
+</section>
+
+<!-- ID Card Preview -->
+
+<section class="preview-box">
+
+<h2>ID Card Preview</h2>
+
+<p id="message">
+    Your ID card will appear here.
+</p>
+
+<div class="id-card" id="idCard">
+
+    <div class="card-header">
+        <h3 id="outCollege"></h3>
+        <p>STUDENT IDENTITY CARD</p>
+    </div>
+
+    <div class="card-body">
+
+        <img id="outPhoto" alt="Student Photo">
+
+        <h3 id="outName"></h3>
+
+        <p><b>Roll Number:</b>
+        <span id="outRoll"></span></p>
+
+        <p><b>Branch:</b>
+        <span id="outBranch"></span></p>
+
+        <p><b>Year:</b>
+        <span id="outYear"></span></p>
+
+    </div>
+
+    <div class="card-footer">
+        STUDENT ID CARD
+    </div>
+
+</div>
+
+<button type="button" id="printBtn">
+    Print ID Card
+</button>
+
+</section>
+
+</div>
+</div>
+
+<script>
+
+// Get form element
+
+const form = document.getElementById("studentForm");
+
+// Numeric validation
+
+const rollInput = document.getElementById("roll");
+
+rollInput.addEventListener("input", function() {
+    this.value = this.value.replace(/[^0-9]/g, "");
+});
+
+// Generate ID Card
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    // Get student details
+
+    const name = document.getElementById("name").value.trim();
+    const roll = rollInput.value.trim();
+    const branch = document.getElementById("branch").value;
+    const year = document.getElementById("year").value;
+    const college = document.getElementById("college").value.trim();
+
+    const photoFile = document.getElementById("photo").files[0];
+
+    // Display card function
+
+    function generateCard(photoURL) {
+
+        document.getElementById("outName").textContent = name;
+        document.getElementById("outRoll").textContent = roll;
+        document.getElementById("outBranch").textContent = branch;
+        document.getElementById("outYear").textContent = year;
+        document.getElementById("outCollege").textContent = college;
+
+        const image = document.getElementById("outPhoto");
+
+        if (photoURL) {
+            image.src = photoURL;
+            image.style.display = "inline-block";
+        } else {
+            image.removeAttribute("src");
+            image.style.display = "none";
+        }
+
+        // Show ID Card
+
+        document.getElementById("message").style.display = "none";
+        document.getElementById("idCard").style.display = "block";
+        document.getElementById("printBtn").style.display = "block";
+    }
+
+    // Read uploaded photo
+
+    if (photoFile) {
+
+        if (!photoFile.type.startsWith("image/")) {
+            alert("Please select a valid photo.");
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function() {
+            generateCard(reader.result);
+        };
+
+        reader.onerror = function() {
+            alert("Unable to load photo. Please try again.");
+        };
+
+        reader.readAsDataURL(photoFile);
+
+    } else {
+
+        generateCard("");
+
+    }
+
+});
+
+// Print ID Card
+
+document.getElementById("printBtn").addEventListener("click", function() {
+    window.print();
+});
+
+</script>
+
+</body>
+</html>

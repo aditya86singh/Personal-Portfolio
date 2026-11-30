@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Calculator</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background-color: #171717;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .calculator {
+            width: 300px;
+            background-color: #252525;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        h2 {
+            color: white;
+            text-align: center;
+        }
+
+        #result {
+            width: 100%;
+            height: 65px;
+            background-color: #151515;
+            color: white;
+            border: none;
+            text-align: right;
+            font-size: 30px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            height: 55px;
+            border: none;
+            border-radius: 8px;
+            background-color: #383838;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+
+        .operator {
+            background-color: #55451b;
+            color: #ffcc00;
+        }
+
+        .special {
+            background-color: #454545;
+            color: #ffcc00;
+        }
+
+        .equal {
+            background-color: #ffcc00;
+            color: black;
+        }
+
+        @media(max-width: 380px) {
+            .calculator {
+                width: 85%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <h2>My Calculator</h2>
+
+        <input type="text" id="result" value="0" readonly>
+
+        <div class="buttons">
+
+            <button class="special" onclick="clearScreen()">AC</button>
+            <button class="special" onclick="deleteNumber()">DEL</button>
+            <button class="operator" onclick="percentage()">%</button>
+            <button class="operator" onclick="chooseOperator('/')">÷</button>
+
+            <button onclick="enterNumber('7')">7</button>
+            <button onclick="enterNumber('8')">8</button>
+            <button onclick="enterNumber('9')">9</button>
+            <button class="operator" onclick="chooseOperator('*')">×</button>
+
+            <button onclick="enterNumber('4')">4</button>
+            <button onclick="enterNumber('5')">5</button>
+            <button onclick="enterNumber('6')">6</button>
+            <button class="operator" onclick="chooseOperator('-')">-</button>
+
+            <button onclick="enterNumber('1')">1</button>
+            <button onclick="enterNumber('2')">2</button>
+            <button onclick="enterNumber('3')">3</button>
+            <button class="operator" onclick="chooseOperator('+')">+</button>
+
+            <button onclick="changeSign()">+/-</button>
+            <button onclick="enterNumber('0')">0</button>
+            <button onclick="decimal()">.</button>
+            <button class="equal" onclick="calculate()">=</button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // Variables
+        let result = document.getElementById("result");
+
+        let firstNumber = "";
+        let secondNumber = "";
+        let operator = "";
+
+        let newNumber = false;
+
+
+        // Enter numbers
+        function enterNumber(num) {
+
+            if (result.value == "Error") {
+                result.value = "0";
+            }
+
+            if (newNumber) {
+                result.value = num;
+                newNumber = false;
+            }
+
+            else if (result.value == "0") {
+                result.value = num;
+            }
+
+            else {
+                result.value = result.value + num;
+            }
+        }
+
+
+        // Choose operator
+        function chooseOperator(op) {
+
+            if (result.value == "Error") {
+                return;
+            }
+
+            firstNumber = Number(result.value);
+
+            operator = op;
+
+            newNumber = true;
+        }
+
+
+        // Calculate answer
+        function calculate() {
+
+            if (operator == "" || newNumber) {
+                return;
+            }
+
+            secondNumber = Number(result.value);
+
+            let answer;
+
+            if (operator == "+") {
+                answer = firstNumber + secondNumber;
+            }
+
+            else if (operator == "-") {
+                answer = firstNumber - secondNumber;
+            }
+
+            else if (operator == "*") {
+                answer = firstNumber * secondNumber;
+            }
+
+            else if (operator == "/") {
+
+                if (secondNumber == 0) {
+                    result.value = "Error";
+                    operator = "";
+                    return;
+                }
+
+                answer = firstNumber / secondNumber;
+            }
+
+            // Show final answer
+            result.value = Number(answer.toPrecision(12));
+
+            operator = "";
+            newNumber = true;
+        }
+
+
+        // Clear all values
+        function clearScreen() {
+
+            result.value = "0";
+
+            firstNumber = "";
+            secondNumber = "";
+            operator = "";
+
+            newNumber = false;
+        }
+
+
+        // Delete last digit
+        function deleteNumber() {
+
+            if (result.value == "Error" || newNumber) {
+                result.value = "0";
+                newNumber = false;
+                return;
+            }
+
+            result.value = result.value.slice(0, -1);
+
+            if (result.value == "" || result.value == "-") {
+                result.value = "0";
+            }
+        }
+
+
+        // Percentage
+        function percentage() {
+
+            if (result.value == "Error") {
+                return;
+            }
+
+            result.value = Number(result.value) / 100;
+
+        }
+
+
+        // Change positive to negative
+        function changeSign() {
+
+            if (result.value == "Error") {
+                return;
+            }
+
+            result.value = Number(result.value) * -1;
+
+        }
+
+
+        // Add decimal point
+        function decimal() {
+
+            if (newNumber || result.value == "Error") {
+                result.value = "0";
+                newNumber = false;
+            }
+
+            if (!result.value.includes(".")) {
+                result.value = result.value + ".";
+            }
+
+        }
+
+
+        // Keyboard support
+        document.addEventListener("keydown", function(event) {
+
+            let key = event.key;
+
+            if (key >= "0" && key <= "9") {
+                enterNumber(key);
+            }
+
+            else if (key == "+") {
+                chooseOperator("+");
+            }
+
+            else if (key == "-") {
+                chooseOperator("-");
+            }
+
+            else if (key == "*") {
+                chooseOperator("*");
+            }
+
+            else if (key == "/") {
+                event.preventDefault();
+                chooseOperator("/");
+            }
+
+            else if (key == "Enter" || key == "=") {
+                event.preventDefault();
+                calculate();
+            }
+
+            else if (key == "Backspace") {
+                deleteNumber();
+            }
+
+            else if (key == "Escape") {
+                clearScreen();
+            }
+
+            else if (key == ".") {
+                decimal();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tic Tac Toe Game</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eaf0f8;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        h1 {
+            color: #1d3557;
+        }
+
+        .game {
+            background-color: white;
+            width: 320px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .box {
+            height: 90px;
+            font-size: 35px;
+            font-weight: bold;
+            border: none;
+            background-color: #dce6f5;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .box:hover {
+            background-color: #c5d6ee;
+        }
+
+        #result {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1d3557;
+            margin: 15px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .reset {
+            background-color: #1d3557;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        .reset:hover {
+            background-color: #457b9d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="game">
+
+        <h1>Tic Tac Toe</h1>
+
+        <p>Player X vs Player O</p>
+
+        <h3 id="result">Player X Turn</h3>
+
+        <div class="board">
+
+            <button class="box"></button>
+            <button class="box"></button>
+            <button class="box"></button>
+
+            <button class="box"></button>
+            <button class="box"></button>
+            <button class="box"></button>
+
+            <button class="box"></button>
+            <button class="box"></button>
+            <button class="box"></button>
+
+        </div>
+
+        <button class="reset" onclick="resetGame()">
+            New Game
+        </button>
+
+    </div>
+
+
+    <script>
+
+        let boxes = document.querySelectorAll(".box");
+
+        let result = document.getElementById("result");
+
+        let turn = "X";
+
+        let gameOver = false;
+
+        // Winning combinations
+        let win = [
+            [0,1,2],
+            [3,4,5],
+            [6,7,8],
+            [0,3,6],
+            [1,4,7],
+            [2,5,8],
+            [0,4,8],
+            [2,4,6]
+        ];
+
+        // Click event on every box
+        boxes.forEach(function(box) {
+
+            box.addEventListener("click", function() {
+
+                if (box.innerText == "" && gameOver == false) {
+
+                    box.innerText = turn;
+
+                    checkWinner();
+
+                    if (gameOver == false) {
+
+                        if (turn == "X") {
+                            turn = "O";
+                        }
+                        else {
+                            turn = "X";
+                        }
+
+                        result.innerText = "Player " + turn + " Turn";
+                    }
+                }
+
+            });
+
+        });
+
+
+        // Check winner
+        function checkWinner() {
+
+            for (let i = 0; i < win.length; i++) {
+
+                let a = win[i][0];
+                let b = win[i][1];
+                let c = win[i][2];
+
+                if (
+                    boxes[a].innerText != "" &&
+                    boxes[a].innerText == boxes[b].innerText &&
+                    boxes[b].innerText == boxes[c].innerText
+                ) {
+
+                    result.innerText = "Player " + turn + " Wins!";
+
+                    gameOver = true;
+
+                    return;
+                }
+            }
+
+            // Check draw
+            let count = 0;
+
+            boxes.forEach(function(box) {
+
+                if (box.innerText != "") {
+                    count++;
+                }
+
+            });
+
+            if (count == 9) {
+
+                result.innerText = "Match Draw!";
+
+                gameOver = true;
+            }
+
+        }
+
+
+        // Reset game
+        function resetGame() {
+
+            boxes.forEach(function(box) {
+                box.innerText = "";
+            });
+
+            turn = "X";
+
+            gameOver = false;
+
+            result.innerText = "Player X Turn";
+        }
+
+    </script>
+
+</body>
+</html>
